@@ -10,7 +10,7 @@ This submission provides a **machine-verified partial numerical result** based o
 
 **Explicit scope limits (what is NOT claimed):**
 - Single-particle level sums $\sum_{i \le F} \varepsilon_i$ are **not** total nuclear binding energies; two-nucleon separation energies ($S_{2p}, S_{2n}$), pairing correlations, residual interactions, and collective/triaxial/octupole deformations are **not** included.
-- The Woods–Saxon parameters $(r_0, a, D, V_{\mathrm{so}})$ sample sensitivity rather than fitting a self-consistent density functional (Skyrme, Gogny, or covariant/relativistic EDF) or experimental masses.
+- The Woods–Saxon parameters $(r_0, a, D, V_{\mathrm{so}})$ sample an **uncalibrated sensitivity prior** over `r0 in [1.2012, 1.2997] fm`, `a in [0.5706, 0.7391] fm`, `D in [48.1343, 53.9164] MeV`, and `V_so in [16.0107, 27.9501] MeV fm^2` (extracted directly across all 16,384 archived rows, `q = 0`, 84 complete matched ensembles) rather than fitting a self-consistent density functional (Skyrme, Gogny, or covariant/relativistic EDF) or experimental $^{208}\mathrm{Pb}$ single-particle spectra/spin-orbit splittings. **All ensemble win fractions and rankings between $(120, 184)$, $(114, 184)$, and $(126, 184)$ are therefore reported strictly as properties conditional on this chosen prior, not as unconditional predictions of the leading joint shell closure.**
 - Therefore, this work **does not settle** the experimental or self-consistent ground-state double magicity of $^{298}\mathrm{Fl}$ ($Z=114, N=184$), $^{304}120$ ($Z=120, N=184$), or $^{310}126$ ($Z=126, N=184$). It delivers a reproducible, exact audit of how spherical joint gaps behave under parameter variation, species interdependence, and proton-binding thresholds.
 
 ---
