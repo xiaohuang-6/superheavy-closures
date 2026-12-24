@@ -1,0 +1,73 @@
+{
+  "schema": "pc-candidate-v1",
+  "problem_id": "PC-012453",
+  "title": "Joint proton and neutron spherical shell closures beyond lead-208",
+  "status": "partially_resolved",
+  "contribution_type": "matched_woods_saxon_ensemble_audit_and_sturm_verification",
+  "arithmetic": "pure_python_stdlib_radial_sturm_bisection_zero_external_dependencies",
+  "dataset": {
+    "files": ["results_0.json.gz", "results_1.json.gz", "results_2.json.gz", "results_3.json.gz"],
+    "total_rows": 16384,
+    "full_ensembles": 84,
+    "grid_Z": "108..130 step 2 (12 values)",
+    "grid_N": "162..192 step 2 (16 values)",
+    "tasks": [
+      {"task": 0, "h_fm": 0.12, "box_fm": 20, "nr": 167},
+      {"task": 1, "h_fm": 0.08, "box_fm": 20, "nr": 250},
+      {"task": 2, "h_fm": 0.12, "box_fm": 24, "nr": 200},
+      {"task": 3, "h_fm": 0.08, "box_fm": 24, "nr": 300}
+    ],
+    "bound_rows_both_fermi_le_0": 6720,
+    "n_unbound_rows": 265,
+    "p_unbound_rows": 9550,
+    "prng_note": "Independent seed per (task, group); task comparisons measure ensemble-mean stability rather than pointwise discretization error."
+  },
+  "joint_closure_winners_all_84_ensembles": {
+    "120,184": 52,
+    "114,184": 23,
+    "120,172": 6,
+    "126,184": 2,
+    "114,178": 1,
+    "ties": 0,
+    "no_joint": 0
+  },
+  "joint_closure_winners_strictly_bound_84_ensembles": {
+    "114,184": 33,
+    "120,184": 26,
+    "120,172": 6,
+    "114,178": 1,
+    "no_joint": 18
+  },
+  "cross_species_monotonic_trends_MeV": {
+    "nGap_N184_Z_108_114_120_126": [2.2979, 2.1619, 1.9742, 1.7771],
+    "nGap_N172_Z_108_114_120_126": [0.2123, 0.2805, 0.35, 0.4237],
+    "pGap_Z126_N_172_178_184_192": [0.3203, 0.2588, 0.2064, 0.15],
+    "pGap_Z120_N_172_178_184_192": [1.2517, 1.2686, 1.2799, 1.2824]
+  },
+  "scope_limits": {
+    "self_consistent_edf": false,
+    "pairing_included": false,
+    "deformation_included": false,
+    "total_binding_energies_computed": false,
+    "experimental_double_magicity_claimed": false
+  },
+  "verification": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 bash verify.sh",
+    "check_output_sha256": "b9b0a8545ea5989eaabebd291455abaeaca01addb5d2b2eb6c172c7e90711e81",
+    "byte_identical_two_runs": true,
+    "sturm_channels_recomputed": 16,
+    "max_fermi_err_MeV": 2.583e-09,
+    "max_gap_err_MeV": 4.684e-10,
+    "max_sumE_err_MeV": 2.702e-07,
+    "max_rms_err_fm2": 1.746e-06,
+    "tamper_tests_rejected": 12,
+    "tamper_tests_total": 12
+  },
+  "literature_references": [
+    "https://doi.org/10.1103/PhysRevC.60.034304",
+    "https://www.nature.com/articles/s41586-024-08062-z",
+    "https://arxiv.org/abs/2501.04053",
+    "https://arxiv.org/abs/2603.10361",
+    "https://arxiv.org/abs/2611.09099"
+  ]
+}
