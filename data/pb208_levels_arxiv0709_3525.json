@@ -1,0 +1,43 @@
+{
+  "schema": "pc-pb208-levels-v1",
+  "source": {
+    "arxiv_id": "0709.3525",
+    "title": "Parameterization of the Woods-Saxon Potential for Shell-Model Calculations",
+    "authors": ["N. Schwierz", "I. Wiedenhover", "A. Volya"],
+    "year": 2007,
+    "locator": "Table I (Systematics of nuclear single particle energies), 208Pb section, LaTeX source ws_fit.tex lines 812-952",
+    "underlying_references": {
+      "A=207": "M. J. Martin, Nuclear Data Sheets 70, 315 (1993), ENSDF revision Oct 25, 2005",
+      "A=209": "M. J. Martin, Nuclear Data Sheets 63, 723 (1991), ENSDF revision Oct 25, 2005",
+      "Gal78": "S. Gales, G. M. Crawley, D. Weber, and B. Zwieglinki, Phys. Rev. C 18, 2475 (1978)",
+      "Gra92": "P. Grabmeyer et al., J. Phys. G 18, 1753 (1992)"
+    }
+  },
+  "core": {"Z": 82, "N": 126, "A": 208},
+  "levels": [
+    {"species": "n", "kind": "hole", "nucleus": "207Pb", "orbital": "1h9/2", "n_rad": 1, "l": 5, "twoj": 9, "energy_MeV": -11.40, "Ex_MeV": 4.036, "S_total": 0.98, "ref": "Gal78"},
+    {"species": "n", "kind": "hole", "nucleus": "207Pb", "orbital": "2f7/2", "n_rad": 2, "l": 3, "twoj": 7, "energy_MeV": -9.81, "Ex_MeV": 2.439, "S_total": 0.95, "ref": "Gal78"},
+    {"species": "n", "kind": "hole", "nucleus": "207Pb", "orbital": "1i13/2", "n_rad": 1, "l": 6, "twoj": 13, "energy_MeV": -9.24, "Ex_MeV": 1.870, "S_total": 0.91, "ref": "Gal78"},
+    {"species": "n", "kind": "hole", "nucleus": "207Pb", "orbital": "3p3/2", "n_rad": 3, "l": 1, "twoj": 3, "energy_MeV": -8.26, "Ex_MeV": 0.89, "S_total": 0.88, "ref": "A=207"},
+    {"species": "n", "kind": "hole", "nucleus": "207Pb", "orbital": "2f5/2", "n_rad": 2, "l": 3, "twoj": 5, "energy_MeV": -7.94, "Ex_MeV": 0.57, "S_total": 0.60, "ref": "A=207"},
+    {"species": "n", "kind": "hole", "nucleus": "207Pb", "orbital": "3p1/2", "n_rad": 3, "l": 1, "twoj": 1, "energy_MeV": -7.37, "Ex_MeV": 0.0, "S_total": 0.90, "ref": "A=207"},
+    {"species": "n", "kind": "particle", "nucleus": "209Pb", "orbital": "2g9/2", "n_rad": 2, "l": 4, "twoj": 9, "energy_MeV": -3.94, "Ex_MeV": 0.0, "S_total": 0.83, "ref": "A=209"},
+    {"species": "n", "kind": "particle", "nucleus": "209Pb", "orbital": "1i11/2", "n_rad": 1, "l": 6, "twoj": 11, "energy_MeV": -3.16, "Ex_MeV": 0.779, "S_total": 0.86, "ref": "A=209"},
+    {"species": "n", "kind": "particle", "nucleus": "209Pb", "orbital": "1j15/2", "n_rad": 1, "l": 7, "twoj": 15, "energy_MeV": -2.51, "Ex_MeV": 1.424, "S_total": 0.58, "ref": "A=209"},
+    {"species": "n", "kind": "particle", "nucleus": "209Pb", "orbital": "3d5/2", "n_rad": 3, "l": 2, "twoj": 5, "energy_MeV": -2.37, "Ex_MeV": 1.565, "S_total": 0.98, "ref": "A=209"},
+    {"species": "n", "kind": "particle", "nucleus": "209Pb", "orbital": "4s1/2", "n_rad": 4, "l": 0, "twoj": 1, "energy_MeV": -1.90, "Ex_MeV": 2.033, "S_total": 0.98, "ref": "A=209"},
+    {"species": "n", "kind": "particle", "nucleus": "209Pb", "orbital": "2g7/2", "n_rad": 2, "l": 4, "twoj": 7, "energy_MeV": -1.44, "Ex_MeV": 2.492, "S_total": 1.05, "ref": "A=209"},
+    {"species": "n", "kind": "particle", "nucleus": "209Pb", "orbital": "3d3/2", "n_rad": 3, "l": 2, "twoj": 3, "energy_MeV": -1.40, "Ex_MeV": 2.537, "S_total": 1.09, "ref": "A=209"},
+    {"species": "p", "kind": "hole", "nucleus": "207Tl", "orbital": "1g7/2", "n_rad": 1, "l": 4, "twoj": 7, "energy_MeV": -12.00, "Ex_MeV": 3.991, "S_total": 0.52, "ref": "Gra92"},
+    {"species": "p", "kind": "hole", "nucleus": "207Tl", "orbital": "2d5/2", "n_rad": 2, "l": 2, "twoj": 5, "energy_MeV": -9.82, "Ex_MeV": 1.806, "S_total": 0.65, "ref": "Gra92"},
+    {"species": "p", "kind": "hole", "nucleus": "207Tl", "orbital": "1h11/2", "n_rad": 1, "l": 5, "twoj": 11, "energy_MeV": -9.36, "Ex_MeV": 1.348, "S_total": 0.88, "ref": "Gra92"},
+    {"species": "p", "kind": "hole", "nucleus": "207Tl", "orbital": "2d3/2", "n_rad": 2, "l": 2, "twoj": 3, "energy_MeV": -8.36, "Ex_MeV": 0.351, "S_total": 0.90, "ref": "Gra92"},
+    {"species": "p", "kind": "hole", "nucleus": "207Tl", "orbital": "3s1/2", "n_rad": 3, "l": 0, "twoj": 1, "energy_MeV": -8.01, "Ex_MeV": 0.0, "S_total": 0.85, "ref": "Gra92"},
+    {"species": "p", "kind": "particle", "nucleus": "209Bi", "orbital": "1h9/2", "n_rad": 1, "l": 5, "twoj": 9, "energy_MeV": -3.80, "Ex_MeV": 0.0, "S_total": 1.00, "ref": "A=209"},
+    {"species": "p", "kind": "particle", "nucleus": "209Bi", "orbital": "2f7/2", "n_rad": 2, "l": 3, "twoj": 7, "energy_MeV": -2.90, "Ex_MeV": 0.897, "S_total": 1.38, "ref": "A=209"},
+    {"species": "p", "kind": "particle", "nucleus": "209Bi", "orbital": "1i13/2", "n_rad": 1, "l": 6, "twoj": 13, "energy_MeV": -2.10, "Ex_MeV": 1.697, "S_total": 0.93, "ref": "A=209"},
+    {"species": "p", "kind": "particle", "nucleus": "209Bi", "orbital": "2f5/2", "n_rad": 2, "l": 3, "twoj": 5, "energy_MeV": -0.97, "Ex_MeV": 2.824, "S_total": 0.87, "ref": "A=209"},
+    {"species": "p", "kind": "particle", "nucleus": "209Bi", "orbital": "3p3/2", "n_rad": 3, "l": 1, "twoj": 3, "energy_MeV": -0.68, "Ex_MeV": 3.116, "S_total": 0.98, "ref": "A=209"},
+    {"species": "p", "kind": "particle", "nucleus": "209Bi", "orbital": "3p1/2", "n_rad": 3, "l": 1, "twoj": 1, "energy_MeV": -0.16, "Ex_MeV": 3.637, "S_total": 0.54, "ref": "A=209"}
+  ]
+}

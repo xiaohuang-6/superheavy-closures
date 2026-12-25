@@ -1,69 +1,115 @@
 {
   "schema": "pc-candidate-v1",
   "problem_id": "PC-012453",
-  "title": "Joint proton and neutron spherical shell closures beyond lead-208",
+  "title": "Joint proton and neutron spherical shell closures beyond lead-208 (208Pb-constrained Woods-Saxon calibration)",
   "status": "partially_resolved",
-  "contribution_type": "matched_woods_saxon_ensemble_audit_and_sturm_verification",
+  "contribution_type": "pb208_constrained_woods_saxon_ranking_withdrawn_shift_and_sturm_verification",
   "arithmetic": "pure_python_stdlib_radial_sturm_bisection_zero_external_dependencies",
-  "dataset": {
-    "files": ["results_0.json.gz", "results_1.json.gz", "results_2.json.gz", "results_3.json.gz"],
+  "pb208_reference": {
+    "source": "arXiv:0709.3525 (Schwierz, Wiedenhover, Volya 2007), Table I",
+    "file": "data/pb208_levels_arxiv0709_3525.json",
+    "n_levels_total": 24,
+    "n_neutron_levels": 13,
+    "n_proton_levels": 11
+  },
+  "pb208_fits_h0p08_L24": {
+    "joint_24_core_82_126": {
+      "r0_fm": 1.275539,
+      "r0_sd_fm": 0.01682,
+      "a_fm": 0.69623,
+      "a_sd_fm": 0.02529,
+      "D_MeV": 51.371812,
+      "D_sd_MeV": 1.07408,
+      "Vso_MeV_fm2": 33.851396,
+      "Vso_sd_MeV_fm2": 1.93848,
+      "s_hat_MeV": 0.465888,
+      "rms_all_MeV": 0.4253,
+      "rms_n_MeV": 0.4418,
+      "rms_p_MeV": 0.4049,
+      "joint_gap_114_184_MeV": 1.7412,
+      "joint_gap_120_184_MeV": 0.9818,
+      "joint_gap_126_184_MeV": 0.3519,
+      "joint_gap_114_164_MeV": 1.327
+    },
+    "neutrons_only_13": {"r0_fm": 1.32702, "a_fm": 0.69098, "D_MeV": 47.7728, "Vso_MeV_fm2": 32.51151, "rms_n_MeV": 0.323},
+    "protons_only_11": {"r0_fm": 1.26246, "a_fm": 0.74313, "D_MeV": 52.65833, "Vso_MeV_fm2": 36.88457, "rms_p_MeV": 0.3204},
+    "schwierz_Aplus1_24": {"r0_fm": 1.28006, "a_fm": 0.69638, "D_MeV": 51.18817, "Vso_MeV_fm2": 33.84132, "rms_sw_MeV": 0.4453},
+    "joint_23_excl_p3p12": {"r0_fm": 1.272843, "a_fm": 0.687281, "D_MeV": 51.433658, "Vso_MeV_fm2": 33.993962, "rms_23_MeV": 0.4042}
+  },
+  "primary_constrained_posterior_n200": {
+    "sampling": "multivariate_normal_at_24_level_optimum_reduced_chi2_eq_1_rng_seed_20261225",
+    "pb208_rms_min_med_max_MeV": [0.4269, 0.4605, 0.5882],
+    "Vso_min_mean_max_MeV_fm2": [27.965, 33.832, 40.055],
+    "winners_all": {"114,184": 195, "114,164": 5},
+    "winners_bound_only": {"114,184": 195, "114,164": 5},
+    "bound_cut_changed_or_lost": 0,
+    "win_frac_boot_95ci": {
+      "114,184": [0.95, 0.995],
+      "114,164": [0.005, 0.05],
+      "120,184": [0.0, 0.0],
+      "126,184": [0.0, 0.0]
+    },
+    "joint_gap_mean_sd_MeV": {
+      "114,184": [1.6903, 0.1347],
+      "114,164": [1.3344, 0.2047],
+      "120,184": [0.9845, 0.1001],
+      "126,184": [0.3575, 0.2408],
+      "120,172": [0.0106, 0.04],
+      "114,172": [0.0035, 0.0227],
+      "120,198": [0.0547, 0.1312],
+      "114,198": [0.0199, 0.0836],
+      "126,198": [0.0105, 0.0279]
+    },
+    "paired_114_184_minus_120_184_MeV": {
+      "mean": 0.7058,
+      "sd": 0.205,
+      "boot_95ci": [0.6781, 0.7339],
+      "count_positive": 200
+    }
+  },
+  "broad_expanded_box_Vso_16_48": {
+    "rms_lt_1p0": {"n": 161, "w_114_184_all_bnd": [49, 61], "w_120_184_all_bnd": [38, 45], "w_114_164_all_bnd": [51, 51], "w_126_184_all_bnd": [19, 1], "bound_cut_changed": 19, "paired_diff_MeV": 0.3361, "paired_95ci": [0.2464, 0.427]},
+    "rms_lt_1p5": {"n": 333, "w_114_184_all_bnd": [96, 114], "w_120_184_all_bnd": [88, 102], "w_114_164_all_bnd": [97, 97], "w_126_184_all_bnd": [34, 3], "bound_cut_changed": 34, "paired_diff_MeV": 0.1906, "paired_95ci": [0.1171, 0.2641]},
+    "rms_lt_2p0": {"n": 485, "w_114_184_all_bnd": [140, 174], "w_120_184_all_bnd": [129, 147], "w_114_164_all_bnd": [145, 136], "w_126_184_all_bnd": [45, 4], "bound_cut_changed": 55, "paired_diff_MeV": 0.2084, "paired_95ci": [0.1454, 0.2692]}
+  },
+  "withdrawn_claim": {
+    "claim": "Proton-binding cut shifts leading closure winner from (120,184) to (114,184)",
+    "status": "withdrawn",
+    "reason": "Artifact of poorly fitting draws in the uncalibrated V_so in [16,28] prior: in the original 84 ensembles, 31/32 changed or lost winners come from the 40 draws with 208Pb RMS >= 2.0 MeV, while only 1/44 changes (0 lost) for RMS < 2.0 MeV and 0 change for RMS < 1.5 MeV; in the 208Pb-constrained posterior (n=200), 0/200 change."
+  },
+  "unconstrained_prior_archive_provenance": {
     "total_rows": 16384,
     "full_ensembles": 84,
-    "grid_Z": "108..130 step 2 (12 values)",
-    "grid_N": "162..192 step 2 (16 values)",
-    "tasks": [
-      {"task": 0, "h_fm": 0.12, "box_fm": 20, "nr": 167},
-      {"task": 1, "h_fm": 0.08, "box_fm": 20, "nr": 250},
-      {"task": 2, "h_fm": 0.12, "box_fm": 24, "nr": 200},
-      {"task": 3, "h_fm": 0.08, "box_fm": 24, "nr": 300}
-    ],
-    "bound_rows_both_fermi_le_0": 6720,
-    "n_unbound_rows": 265,
-    "p_unbound_rows": 9550,
-    "prng_note": "Independent seed per (task, group); task comparisons measure ensemble-mean stability rather than pointwise discretization error."
-  },
-  "joint_closure_winners_all_84_ensembles": {
-    "120,184": 52,
-    "114,184": 23,
-    "120,172": 6,
-    "126,184": 2,
-    "114,178": 1,
-    "ties": 0,
-    "no_joint": 0
-  },
-  "joint_closure_winners_strictly_bound_84_ensembles": {
-    "114,184": 33,
-    "120,184": 26,
-    "120,172": 6,
-    "114,178": 1,
-    "no_joint": 18
-  },
-  "cross_species_monotonic_trends_MeV": {
-    "nGap_N184_Z_108_114_120_126": [2.2979, 2.1619, 1.9742, 1.7771],
-    "nGap_N172_Z_108_114_120_126": [0.2123, 0.2805, 0.35, 0.4237],
-    "pGap_Z126_N_172_178_184_192": [0.3203, 0.2588, 0.2064, 0.15],
-    "pGap_Z120_N_172_178_184_192": [1.2517, 1.2686, 1.2799, 1.2824]
+    "pb208_rms_min_med_max_MeV": [0.6471, 1.8899, 5.9602],
+    "split_2p0_rms_lt_count": 44,
+    "split_2p0_rms_lt_changed": 1,
+    "split_2p0_rms_ge_count": 40,
+    "split_2p0_rms_ge_changed_or_lost": 31,
+    "split_2p0_rms_ge_lost": 18
   },
   "scope_limits": {
     "self_consistent_edf": false,
     "pairing_included": false,
     "deformation_included": false,
     "total_binding_energies_computed": false,
-    "experimental_double_magicity_claimed": false
+    "experimental_double_magicity_claimed": false,
+    "conditional_on_fixed_ws_hamiltonian": true
   },
   "verification": {
     "command": "PYTHONDONTWRITEBYTECODE=1 bash verify.sh",
-    "check_output_sha256": "b9b0a8545ea5989eaabebd291455abaeaca01addb5d2b2eb6c172c7e90711e81",
+    "check_output_sha256": "4400d14851161721a10dc1acb3e8d7b806874d54acb566e2920cfdc1712017c3",
     "byte_identical_two_runs": true,
-    "sturm_channels_recomputed": 16,
-    "max_fermi_err_MeV": 2.583e-09,
-    "max_gap_err_MeV": 4.684e-10,
-    "max_sumE_err_MeV": 2.702e-07,
-    "max_rms_err_fm2": 1.746e-06,
-    "tamper_tests_rejected": 12,
-    "tamper_tests_total": 12
+    "sturm_archive_channels_recomputed": 16,
+    "sturm_pb208_rms_draws_recomputed": 9,
+    "sturm_pb208_superheavy_channels_recomputed": 14,
+    "max_pb208_rms_err_MeV": 2.557e-06,
+    "max_pb208_fermi_err_MeV": 7.068e-07,
+    "max_pb208_gap_err_MeV": 2.687e-07,
+    "tamper_tests_rejected": 16,
+    "tamper_tests_total": 16
   },
   "literature_references": [
+    "https://arxiv.org/abs/0709.3525",
     "https://doi.org/10.1103/PhysRevC.60.034304",
     "https://www.nature.com/articles/s41586-024-08062-z",
     "https://arxiv.org/abs/2501.04053",

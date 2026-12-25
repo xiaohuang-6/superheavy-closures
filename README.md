@@ -1,45 +1,44 @@
-# PC-012453: Joint Proton and Neutron Spherical Shell Closures in a Matched Radial Woods–Saxon Ensemble Beyond $^{208}\mathrm{Pb}$
+# PC-12453: $^{208}\mathrm{Pb}$-Constrained Spherical Woods–Saxon Closure Ranking Beyond Lead-208
 
-Partial, machine-verified numerical contribution to Physics Commons problem **`PC-012453`** (*Joint proton and neutron spherical shell closures beyond lead-208*).
+Machine-verified partial numerical contribution to Physics Commons problem **`PC-12453`** (*Joint proton and neutron spherical shell closures beyond lead-208*).
 
-## Summary of Verified Results
+## Summary of Revised Verified Results
 
-1. **Audited 16,384-row Woods–Saxon spherical shell-gap archive (`data/results_0.json.gz`–`data/results_3.json.gz`):**
-   - Four box/mesh tasks: `(h=0.12 fm, L=20 fm, nr=167)`, `(h=0.08 fm, L=20 fm, nr=250)`, `(h=0.12 fm, L=24 fm, nr=200)`, `(h=0.08 fm, L=24 fm, nr=300)`.
-   - Grid: `Z ∈ {108, 110, ..., 130}` × `N ∈ {162, 164, ..., 192}` (`192` nuclei per matched parameter draw; **`84` complete ensembles** total).
-   - Verified SHA-256 digests of all 6 compressed source artifacts in `data/manifest.json` and independently reproduced `16` nucleon channels (`8` nuclei across all `4` tasks) using a pure-Python radial Sturm-bisection eigensolver (`max_fermi_err = 2.583e-9 MeV`, `max_gap_err = 4.684e-10 MeV`, `max_sumE_err = 2.702e-7 MeV`, `max_rms_err = 1.746e-6 fm²`).
-2. **Joint closure ranking ($\Delta_{\mathrm{joint}} = \min(\Delta_n, \Delta_p)$) across all 84 complete ensembles (0 ties, 0 zero-joint):**
-   - **`(Z=120, N=184)`**: **52 / 84 (61.9%)** wins; nonzero joint gap in **84 / 84 (100.0%)**; mean $\Delta_{\mathrm{joint}} = 1.1856$ MeV (max `1.5807` MeV); highest occupied proton orbital universally $2f_{5/2}$ (`(l, 2j) = (3, 5)`, `84/84`).
-   - **`(Z=114, N=184)`**: **23 / 84 (27.4%)** wins; nonzero joint gap in **82 / 84 (97.6%)**; mean $\Delta_{\mathrm{joint}} = 0.8465$ MeV (max `1.6059` MeV); strongly favored at higher spin-orbit strength ($\overline{V_{\mathrm{so}}} = 26.05$ MeV·fm² vs `21.23` MeV·fm² for `(120, 184)`).
-   - **`(Z=120, N=172)`**: **6 / 84 (7.1%)** wins; **`(Z=126, N=184)`**: **2 / 84 (2.4%)** wins; **`(Z=114, N=178)`**: **1 / 84 (1.2%)** wins.
-   - **$N = 184$ accounts for 77 / 84 (91.7%)** of all ensemble winners.
-3. **Coulomb-quasibound proton sensitivity (explicit scope caveat):**
-   - Across all `16,384` rows, `9,550` (`58.3%`) have positive proton Fermi energy $E_{F,p} > 0$ and `265` (`1.6%`) have $E_{F,n} > 0$; only `6,720` (`41.0%`) satisfy both $E_{F,n}, E_{F,p} \le 0$.
-   - Restricting strictly to bound states reverses the top winner from `(120, 184)` (`26/84`) to **`(114, 184)` (`33/84`)**, leaves **`18/84` (`21.4%`)** ensembles with no bound joint closure, and drops `(126, 184)` to `0/84` wins (`1/84` bound with joint gap $>0$).
-4. **Monotonic cross-species gap dependence:**
-   - $\Delta_n(Z, N=184)$ decreases strictly with $Z$: `2.2979 → 2.1619 → 1.9742 → 1.7771` MeV ($Z = 108, 114, 120, 126$).
-   - $\Delta_n(Z, N=172)$ increases strictly with $Z$: `0.2123 → 0.2805 → 0.3500 → 0.4237` MeV.
-   - $\Delta_p(Z=126, N)$ decreases strictly with $N$: `0.3203 → 0.2588 → 0.2064 → 0.1500` MeV ($N = 172, 178, 184, 192$).
-   - $\Delta_p(Z=120, N)$ increases strictly with $N$: `1.2517 → 1.2686 → 1.2799 → 1.2824` MeV.
+1. **Calibration to measured $^{208}\mathrm{Pb}$ single-particle levels (`arXiv:0709.3525`, Table I, 24 levels: 13n + 11p):**
+   - Fitting the exact repository radial Woods–Saxon + spin–orbit + Coulomb Hamiltonian (`data/solve.cpp.gz`) gives:
+     - **Joint 24-level fit (core `82,126`):** `r0 = 1.2755 ± 0.0168 fm`, `a = 0.6962 ± 0.0253 fm`, `D = 51.372 ± 1.074 MeV`, **`V_so = 33.851 ± 1.938 MeV·fm²`**, `RMS = 0.4253 MeV` (`+3.02σ` above the old prior cutoff of `28.0 MeV·fm²`).
+     - Neutrons only (13 levels): `V_so = 32.512 MeV·fm²` (`RMS = 0.3230 MeV`).
+     - Protons only (11 levels): `V_so = 36.885 MeV·fm²` (`RMS = 0.3204 MeV`).
+     - Robustness: Schwierz $A+1$ cores (`V_so = 33.841`, `RMS = 0.4323` at core `82,126` / `0.4453` at $A+1$), excluding $p\,3p_{1/2}$ (`V_so = 33.994`), finer mesh $h=0.05, L=28$ (`V_so = 33.859`).
+2. **Primary $^{208}\mathrm{Pb}$-constrained closure ranking (covariance posterior $\mathcal{N}(\hat{\theta}, \Sigma)$, `n = 200`, $^{208}\mathrm{Pb}$ RMS `0.4269–0.5882 MeV`):**
+   - **`(114, 184)`**: **195 / 200 wins (97.5%, 95% bootstrap CI `[95.0%, 99.5%]`)**, $\Delta_{\mathrm{joint}} = 1.6903 \pm 0.1347$ MeV (`1.7412` MeV at best fit), strictly bound `200/200`.
+   - **`(120, 184)`**: **0 / 200 wins (0.0%, 95% CI `[0.0%, 0.0%]`)**, $\Delta_{\mathrm{joint}} = 0.9845 \pm 0.1001$ MeV (`0.9818` MeV at best fit), strictly bound `200/200`.
+   - Paired margin $\Delta_{\mathrm{joint}}(114, 184) - \Delta_{\mathrm{joint}}(120, 184) = \mathbf{+0.7058 \pm 0.2050}$ MeV (95% bootstrap CI `[+0.6781, +0.7339]` MeV), positive in **200 / 200** draws.
+   - `(114, 164)`: `5 / 200` (2.5%, high-$V_{\mathrm{so}}$ intruder $1j_{15/2}$ subshell). `(126, 184)`: `0 / 200` ($\Delta_{\mathrm{joint}} = 0.3575 \pm 0.2408$ MeV, unbound `200/200`). $N = 172$ and $N = 198$ have $\Delta_{\mathrm{joint}} = 0$ at the best fit.
+   - Broad expanded-box robustness (`V_so ∈ [16, 48]`): `(114, 184)` still exceeds `(120, 184)` at $\mathrm{RMS} < 1.0, 1.5, 2.0$ MeV (`n = 161, 333, 485`; paired margin `+0.3361`, `+0.1906`, `+0.2084` MeV, all 95% CIs strictly positive).
+3. **WITHDRAWN claim — proton-binding shift `(120, 184) → (114, 184)`:**
+   - The earlier claim of a proton-binding reversal from `(120, 184)` to `(114, 184)` is **withdrawn**:
+     - In the $^{208}\mathrm{Pb}$-constrained posterior (`n = 200`): **0 / 200** winners change (`0` lost).
+     - In the original 84 archived ensembles (kept for provenance): among the **44 ensembles with $\mathrm{RMS} < 2.0$ MeV**, only **1 / 44** changes (`0` lost) and `(120, 184)` stays ahead (`26 → 25` vs `14 → 15`); for `< 1.5` (`n=34`) and `< 1.0` (`n=10`), **0** change; **31 / 32** of all changed or lost winners come from the **40** ensembles with $\mathrm{RMS} \ge 2.0$ MeV.
 
-*Scope limit:* Independent-particle Woods–Saxon level sums are not total binding energies; pairing, residual interactions, self-consistency, and triaxial/octupole deformations are omitted. No experimental or self-consistent double-magicity claim is made.
+*Scope limit:* Independent-particle spherical Woods–Saxon model with fixed $\kappa = 0.63$, $R_{\mathrm{so}} = R$, $a_{\mathrm{so}} = a$, bare nucleon mass, and no pairing, residual interactions, self-consistency, or deformation. Results are conditional on this $^{208}\mathrm{Pb}$-calibrated Hamiltonian; no unconditional experimental or EDF double-magicity claim is made.
 
 ## Reproduction
 
-Pure Python 3 standard library only (zero external packages required):
+Pure Python 3 standard library only (zero external packages):
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 bash verify.sh
 ```
 
-Verified byte-identical across two consecutive runs with **12/12 fail-closed tamper tests** rejected.
-- `check_output.txt` SHA-256: `b9b0a8545ea5989eaabebd291455abaeaca01addb5d2b2eb6c172c7e90711e81`
+Verified byte-identical across two consecutive runs with **16 / 16 fail-closed tamper tests** rejected.
+- `check_output.txt` SHA-256: `4400d14851161721a10dc1acb3e8d7b806874d54acb566e2920cfdc1712017c3`
 
 ## Repository Contents
 
-- `proof.md` — Hamiltonian, Sturm-sequence derivation, verified tables, parameter/binding diagnostics, scope limits, and references
-- `verify.py` / `verify.sh` — self-contained pure-stdlib verifier + Sturm recomputation + 12/12 fail-closed tamper tests
+- `proof.md` — Hamiltonian, $^{208}\mathrm{Pb}$ fit & residuals, constrained ranking with uncertainties, withdrawn-shift audit, scope limits, and references
+- `verify.py` / `verify.sh` — pure-stdlib verifier covering both the original archive and the $^{208}\mathrm{Pb}$-constrained ensemble + Sturm-bisection spot checks + 16/16 tamper tests
 - `check_output.txt` — exact stdout of `PYTHONDONTWRITEBYTECODE=1 bash verify.sh`
 - `candidate.json` — machine-readable summary of verified results
-- `log.md` — concise verification log
-- `data/` — losslessly compressed (`gzip -9 -n`) source artifacts and `data/manifest.json`
+- `log.md` — verification log
+- `data/` — original 16,384-row archive (`manifest.json` + 6 `gzip -9 -n` artifacts, kept for provenance) and new $^{208}\mathrm{Pb}$-constrained dataset (`pb208_manifest.json`, `pb208_levels_arxiv0709_3525.json`, `pb208_constrained_gen.cpp.gz`, `pb208_constrained_results.jsonl.gz`)

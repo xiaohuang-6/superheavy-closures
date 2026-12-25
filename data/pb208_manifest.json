@@ -1,0 +1,30 @@
+{
+  "schema": "pc-pb208-manifest-v1",
+  "problem_id": "PC-012453",
+  "compression": "gzip -9 -n (mtime=0)",
+  "plain_files": [
+    {
+      "file": "pb208_levels_arxiv0709_3525.json",
+      "bytes": 5214,
+      "sha256": "f2c39e15ada4eaacb257f8f97cc017cf314e34802caa521fab62f43d09527ae6"
+    }
+  ],
+  "files": [
+    {
+      "file": "pb208_constrained_gen.cpp.gz",
+      "source_name": "pb208_constrained_gen.cpp",
+      "raw_bytes": 9709,
+      "raw_sha256": "a1d8b38583bb24e272024293f57cdec38fb5e545f45fb71ed56106a4ba34301d",
+      "gz_bytes": 3285,
+      "gz_sha256": "e62a4b4f8257c925ee2ef1bf46d7f95848df5d35bff9b9c57de330f7e37fe94c"
+    },
+    {
+      "file": "pb208_constrained_results.jsonl.gz",
+      "source_name": "pb208_constrained_results.jsonl",
+      "raw_bytes": 6783434,
+      "raw_sha256": "0539b9c48e494e2fe717dc8f91a7bca84e380644ae7fc00d1117367019eff5e5",
+      "gz_bytes": 2257305,
+      "gz_sha256": "703614cebab884e476c773aea9a693f456cb643700cea5004ecce34b9536b35f"
+    }
+  ]
+}
